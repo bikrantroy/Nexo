@@ -1,0 +1,645 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+
+  <title>Create Account | NEXO</title>
+
+  <style>
+    :root {
+      --primary: #6546d7;
+      --primary-dark: #5033bd;
+      --text: #191827;
+      --muted: #777586;
+      --background: #f7f7fb;
+      --white: #ffffff;
+      --border: #e8e6ef;
+      --danger: #d83b4d;
+      --success: #16845b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--background);
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: var(--primary);
+    }
+
+    .topbar {
+      height: 70px;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar-content {
+      width: min(1100px, 92%);
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 29px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -1.5px;
+    }
+
+    .back-link {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .page {
+      display: flex;
+      justify-content: center;
+      padding: 35px 15px;
+    }
+
+    .register-card {
+      width: 100%;
+      max-width: 510px;
+      background: white;
+      padding: 32px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 12px 40px rgba(30, 25, 70, 0.05);
+    }
+
+    .heading {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .heading h1 {
+      font-size: 27px;
+      margin-bottom: 9px;
+      letter-spacing: -0.7px;
+    }
+
+    .heading p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .account-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .account-types {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .account-option {
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .account-option.active {
+      background: #f1edff;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .form-section-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 22px 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .field {
+      margin-bottom: 17px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 47px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px;
+      background: white;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 85px;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(101, 70, 215, 0.08);
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-right: 65px;
+    }
+
+    .show-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .terms {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 20px 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .terms input {
+      margin-top: 3px;
+      accent-color: var(--primary);
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 49px;
+      border: none;
+      background: var(--primary);
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .login-text {
+      text-align: center;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .login-text a {
+      font-weight: 700;
+    }
+
+    .message {
+      display: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 17px;
+    }
+
+    .message.error {
+      display: block;
+      background: #fff0f1;
+      color: var(--danger);
+    }
+
+    .message.info {
+      display: block;
+      background: #f1edff;
+      color: var(--primary-dark);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 0 15px 25px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 480px) {
+      .register-card {
+        padding: 24px 19px;
+      }
+
+      .heading h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="topbar-content">
+    <a href="index.html" class="logo">NEXO.</a>
+    <a href="index.html" class="back-link">← Back to home</a>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="register-card">
+
+    <div class="heading">
+      <h1>Create your account</h1>
+      <p>Join NEXO and experience convenient shopping.</p>
+    </div>
+
+    <span class="account-label">I want to register as</span>
+
+    <div class="account-types">
+
+      <button
+        type="button"
+        class="account-option active"
+        id="customerOption"
+        onclick="selectAccount('customer')"
+      >
+        Customer
+      </button>
+
+      <button
+        type="button"
+        class="account-option"
+        id="sellerOption"
+        onclick="selectAccount('seller')"
+      >
+        Seller
+      </button>
+
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <form id="registerForm">
+
+      <div class="form-section-title">
+        Personal information
+      </div>
+
+      <div class="field">
+        <label for="fullName">Full name *</label>
+        <input
+          type="text"
+          id="fullName"
+          placeholder="Enter your full name"
+          autocomplete="name"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="email">Email address *</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="example@email.com"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="mobile">Mobile number *</label>
+        <input
+          type="tel"
+          id="mobile"
+          placeholder="10-digit mobile number"
+          inputmode="numeric"
+          maxlength="10"
+          pattern="[6-9][0-9]{9}"
+          autocomplete="tel-national"
+          required
+        >
+      </div>
+
+      <div id="sellerFields" class="hidden">
+
+        <div class="form-section-title">
+          Business information
+        </div>
+
+        <div class="field">
+          <label for="businessName">Business / Shop name *</label>
+          <input
+            type="text"
+            id="businessName"
+            placeholder="Enter your business name"
+            disabled
+          >
+        </div>
+
+        <div class="field">
+          <label for="category">Business category *</label>
+
+          <select id="category" disabled>
+            <option value="">Select category</option>
+            <option value="Groceries">Groceries</option>
+            <option value="Dry Fish">Dry Fish</option>
+            <option value="Chicken">Chicken</option>
+            <option value="Eggs">Eggs</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="businessAddress">Business address *</label>
+
+          <textarea
+            id="businessAddress"
+            placeholder="Enter your shop or business address"
+            disabled
+          ></textarea>
+        </div>
+
+        <p class="hint">
+          Seller applications require verification and approval
+          before products can be published.
+        </p>
+
+      </div>
+
+      <div class="form-section-title">
+        Account security
+      </div>
+
+      <div class="field">
+        <label for="password">Create password *</label>
+
+        <div class="password-wrapper">
+          <input
+            type="password"
+            id="password"
+            placeholder="Create a password"
+            minlength="8"
+            autocomplete="new-password"
+            required
+          >
+
+          <button
+            type="button"
+            class="show-password"
+            onclick="togglePassword('password', this)"
+          >
+            Show
+          </button>
+        </div>
+
+        <p class="hint">
+          Use at least 8 characters.
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="confirmPassword">Confirm password *</label>
+
+        <div class="password-wrapper">
+          <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Enter password again"
+            minlength="8"
+            autocomplete="new-password"
+            required
+          >
+
+          <button
+            type="button"
+            class="show-password"
+            onclick="togglePassword('confirmPassword', this)"
+          >
+            Show
+          </button>
+        </div>
+      </div>
+
+      <label class="terms">
+        <input type="checkbox" id="terms" required>
+
+        <span>
+          I agree to the NEXO
+          <a href="terms.html">Terms and Conditions</a>
+          and
+          <a href="privacy.html">Privacy Policy</a>.
+        </span>
+      </label>
+
+      <button type="submit" class="submit-btn">
+        Create Account
+      </button>
+
+    </form>
+
+    <p class="login-text">
+      Already have an account?
+      <a href="login.html">Sign in</a>
+    </p>
+
+  </section>
+
+</main>
+
+<footer class="footer">
+  © 2026 NEXO. All rights reserved.
+</footer>
+
+<script>
+
+  let selectedAccount = "customer";
+
+  function selectAccount(type) {
+
+    selectedAccount = type;
+
+    document
+      .getElementById("customerOption")
+      .classList.toggle("active", type === "customer");
+
+    document
+      .getElementById("sellerOption")
+      .classList.toggle("active", type === "seller");
+
+    const sellerFields = document.getElementById("sellerFields");
+
+    const businessName = document.getElementById("businessName");
+    const category = document.getElementById("category");
+    const businessAddress = document.getElementById("businessAddress");
+
+    const isSeller = type === "seller";
+
+    sellerFields.classList.toggle("hidden", !isSeller);
+
+    businessName.disabled = !isSeller;
+    category.disabled = !isSeller;
+    businessAddress.disabled = !isSeller;
+
+    businessName.required = isSeller;
+    category.required = isSeller;
+    businessAddress.required = isSeller;
+
+    hideMessage();
+  }
+
+  function togglePassword(id, button) {
+
+    const input = document.getElementById(id);
+
+    if (input.type === "password") {
+      input.type = "text";
+      button.textContent = "Hide";
+    } else {
+      input.type = "password";
+      button.textContent = "Show";
+    }
+
+  }
+
+  function showMessage(text, type) {
+
+    const message = document.getElementById("message");
+
+    message.textContent = text;
+    message.className = "message " + type;
+
+  }
+
+  function hideMessage() {
+
+    const message = document.getElementById("message");
+
+    message.textContent = "";
+    message.className = "message";
+
+  }
+
+  document
+    .getElementById("registerForm")
+    .addEventListener("submit", function(event) {
+
+      event.preventDefault();
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const mobile = document.getElementById("mobile").value.trim();
+
+      const password = document.getElementById("password").value;
+      const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+      if (!fullName || !email || !mobile) {
+        showMessage("Please complete all required fields.", "error");
+        return;
+      }
+
+      if (!/^[6-9][0-9]{9}$/.test(mobile)) {
+        showMessage("Please enter a valid 10-digit Indian mobile number.", "error");
+        return;
+      }
+
+      if (password.length < 8) {
+        showMessage("Password must contain at least 8 characters.", "error");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showMessage("Your passwords do not match.", "error");
+        return;
+      }
+
+      if (selectedAccount === "seller") {
+
+        const businessName =
+          document.getElementById("businessName").value.trim();
+
+        const category =
+          document.getElementById("category").value;
+
+        const businessAddress =
+          document.getElementById("businessAddress").value.trim();
+
+        if (!businessName || !category || !businessAddress) {
+          showMessage("Please complete your business information.", "error");
+          return;
+        }
+
+      }
+
+      showMessage(
+        "Your " + selectedAccount +
+        " registration form is valid. Secure account creation and verification will be connected through the NEXO backend.",
+        "info"
+      );
+
+    });
+
+  selectAccount("customer");
+
+</script>
+
+</body>
+</html>
