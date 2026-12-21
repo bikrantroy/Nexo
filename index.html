@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+
+  <title>NEXO — Everything, Delivered</title>
+
+  <style>
+    :root {
+      --primary: #6546d7;
+      --primary-dark: #5033bd;
+      --text: #191827;
+      --muted: #777586;
+      --background: #f7f7fb;
+      --white: #ffffff;
+      --border: #ecebf2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: var(--text);
+      background: var(--background);
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: auto;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .navbar {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: white;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cart-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+    }
+
+    .hero {
+      margin-top: 22px;
+      background: linear-gradient(120deg, #eeeaff, #f8f6ff);
+      padding: 34px 25px;
+      border-radius: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 43px);
+      max-width: 600px;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .search-box {
+      display: flex;
+      max-width: 550px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      padding: 14px;
+      border: none;
+      outline: none;
+    }
+
+    .search-box button {
+      border: none;
+      background: var(--primary);
+      color: white;
+      padding: 0 18px;
+      font-weight: 600;
+    }
+
+    section {
+      margin-top: 32px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .section-heading h2 {
+      font-size: 21px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .category {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 17px 10px;
+      text-align: center;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .category span {
+      display: block;
+      font-size: 25px;
+      margin-bottom: 8px;
+    }
+
+    .category:active {
+      border-color: var(--primary);
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .product {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    .product-image {
+      height: 135px;
+      background: #f0eef8;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .product-info {
+      padding: 13px;
+    }
+
+    .product-info h3 {
+      font-size: 15px;
+      margin-bottom: 7px;
+    }
+
+    .product-info p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 11px;
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .price {
+      font-weight: 700;
+    }
+
+    .add-btn {
+      border: none;
+      background: #eeeaff;
+      color: var(--primary);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-weight: 700;
+    }
+
+    .seller-banner {
+      background: #211d36;
+      color: white;
+      padding: 24px;
+      border-radius: 17px;
+    }
+
+    .seller-banner h2 {
+      margin-bottom: 9px;
+    }
+
+    .seller-banner p {
+      color: #d0cde0;
+      line-height: 1.5;
+      margin-bottom: 17px;
+    }
+
+    .seller-banner button {
+      background: white;
+      color: #211d36;
+      border: none;
+      border-radius: 9px;
+      padding: 11px 16px;
+      font-weight: 700;
+    }
+
+    .notice {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    footer {
+      margin-top: 38px;
+      padding: 25px 0;
+      background: white;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .empty-message {
+      grid-column: 1 / -1;
+      padding: 25px;
+      background: white;
+      border-radius: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (min-width: 650px) {
+      .categories {
+        grid-template-columns: repeat(6, 1fr);
+      }
+
+      .products {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .product-image {
+        height: 170px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <div class="logo">NEXO.</div>
+
+    <div class="nav-actions">
+      <button class="nav-btn" onclick="showLogin()">
+        Login
+      </button>
+
+      <button class="nav-btn cart-btn" onclick="showCart()">
+        Cart (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <h1>Everything you need, in one place.</h1>
+    <p>
+      Discover local products and shop conveniently with NEXO.
+    </p>
+
+    <div class="search-box">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Search for products..."
+        oninput="searchProducts()"
+      >
+      <button onclick="searchProducts()">Search</button>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading">
+      <h2>Shop by category</h2>
+    </div>
+
+    <div class="categories">
+      <button class="category" onclick="filterCategory('Groceries')">
+        <span>🛒</span>Groceries
+      </button>
+
+      <button class="category" onclick="filterCategory('Dry Fish')">
+        <span>🐟</span>Dry Fish
+      </button>
+
+      <button class="category" onclick="filterCategory('Chicken')">
+        <span>🍗</span>Chicken
+      </button>
+
+      <button class="category" onclick="filterCategory('Eggs')">
+        <span>🥚</span>Eggs
+      </button>
+
+      <button class="category" onclick="filterCategory('Clothing')">
+        <span>👕</span>Clothing
+      </button>
+
+      <button class="category" onclick="filterCategory('all')">
+        <span>✦</span>View All
+      </button>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading">
+      <h2>Explore products</h2>
+      <button class="nav-btn" onclick="filterCategory('all')">
+        View all
+      </button>
+    </div>
+
+    <div class="products" id="productList"></div>
+
+    <p class="notice">
+      Sample catalogue only. These are demonstration listings,
+      not real seller products or confirmed prices.
+    </p>
+  </section>
+
+  <section class="seller-banner">
+    <h2>Become a NEXO seller</h2>
+    <p>
+      Bring your business online and reach more customers
+      through the NEXO marketplace.
+    </p>
+
+    <button onclick="showSellerInfo()">
+      Start selling
+    </button>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>NEXO</strong><br>
+    Everything, Delivered.<br>
+    Silchar, Assam<br>
+    © 2026 NEXO. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  // Demonstration data only.
+  // Real seller products will be loaded from the backend later.
+
+  const sampleProducts = [
+    {
+      id: 1,
+      name: "Sample Dry Fish",
+      category: "Dry Fish",
+      price: 250
+    },
+    {
+      id: 2,
+      name: "Sample Chicken",
+      category: "Chicken",
+      price: 350
+    },
+    {
+      id: 3,
+      name: "Sample Eggs",
+      category: "Eggs",
+      price: 90
+    },
+    {
+      id: 4,
+      name: "Sample Groceries",
+      category: "Groceries",
+      price: 100
+    }
+  ];
+
+  let cart = [];
+
+  function displayProducts(products) {
+    const productList = document.getElementById("productList");
+
+    if (products.length === 0) {
+      productList.innerHTML =
+        '<div class="empty-message">No matching products found.</div>';
+      return;
+    }
+
+    productList.innerHTML = products.map(product => `
+      <article class="product">
+        <div class="product-image">
+          Seller photo coming soon
+        </div>
+
+        <div class="product-info">
+          <h3>${product.name}</h3>
+          <p>${product.category}</p>
+
+          <div class="product-bottom">
+            <span class="price">₹${product.price}</span>
+
+            <button
+              class="add-btn"
+              onclick="addToCart(${product.id})"
+            >
+              Add +
+            </button>
+          </div>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  function searchProducts() {
+    const query = document
+      .getElementById("searchInput")
+      .value
+      .trim()
+      .toLowerCase();
+
+    const filtered = sampleProducts.filter(product =>
+      product.name.toLowerCase().includes(query) ||
+      product.category.toLowerCase().includes(query)
+    );
+
+    displayProducts(filtered);
+  }
+
+  function filterCategory(category) {
+    document.getElementById("searchInput").value = "";
+
+    if (category === "all") {
+      displayProducts(sampleProducts);
+      return;
+    }
+
+    displayProducts(
+      sampleProducts.filter(product =>
+        product.category === category
+      )
+    );
+  }
+
+  function addToCart(id) {
+    const product = sampleProducts.find(item => item.id === id);
+
+    if (!product) return;
+
+    cart.push(product);
+
+    document.getElementById("cartCount").textContent = cart.length;
+    alert(product.name + " added to your demo cart.");
+  }
+
+  function showCart() {
+    if (cart.length === 0) {
+      alert("Your cart is empty.");
+      return;
+    }
+
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+    const items = cart.map(item =>
+      item.name + " — ₹" + item.price
+    ).join("\n");
+
+    alert(
+      "Your demo cart:\n\n" +
+      items +
+      "\n\nTotal: ₹" + total
+    );
+  }
+
+  function showLogin() {
+    alert("Customer login will be connected to the secure account system.");
+  }
+
+  function showSellerInfo() {
+    alert("Seller registration will be available when the seller system is connected.");
+  }
+
+  displayProducts(sampleProducts);
+</script>
+
+</body>
+</html>
