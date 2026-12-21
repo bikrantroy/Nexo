@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+
+  <title>Login | NEXO</title>
+
+  <style>
+    :root {
+      --primary: #6546d7;
+      --primary-dark: #5033bd;
+      --text: #191827;
+      --muted: #777586;
+      --background: #f7f7fb;
+      --white: #ffffff;
+      --border: #e8e6ef;
+      --danger: #d83b4d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: var(--primary);
+    }
+
+    .topbar {
+      height: 70px;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar-content {
+      width: min(1100px, 92%);
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      color: var(--primary);
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+    }
+
+    .back-link {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .page {
+      min-height: calc(100vh - 70px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 35px 16px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      padding: 32px;
+      box-shadow: 0 12px 40px rgba(30, 25, 70, 0.05);
+    }
+
+    .heading {
+      text-align: center;
+      margin-bottom: 27px;
+    }
+
+    .heading h1 {
+      font-size: 28px;
+      margin-bottom: 9px;
+      letter-spacing: -0.7px;
+    }
+
+    .heading p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .account-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .account-types {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 23px;
+    }
+
+    .account-option {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 13px 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .account-option.active {
+      background: #f1edff;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .field {
+      margin-bottom: 19px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+
+    .field input {
+      width: 100%;
+      height: 48px;
+      padding: 0 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      outline: none;
+      background: white;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(101, 70, 215, 0.09);
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-right: 65px;
+    }
+
+    .show-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 5px 0 23px;
+      font-size: 12px;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+    }
+
+    .remember input {
+      accent-color: var(--primary);
+    }
+
+    .forgot {
+      font-weight: 600;
+    }
+
+    .login-button {
+      width: 100%;
+      height: 49px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .login-button:hover {
+      background: var(--primary-dark);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0;
+      color: #aaa7b4;
+      font-size: 12px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      height: 1px;
+      background: var(--border);
+      flex: 1;
+    }
+
+    .register-text {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .register-text a {
+      font-weight: 700;
+    }
+
+    .message {
+      display: none;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 17px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .message.error {
+      display: block;
+      color: var(--danger);
+      background: #fff0f1;
+    }
+
+    .message.info {
+      display: block;
+      color: #4f3ab1;
+      background: #f1edff;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 0 15px 25px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 25px 20px;
+      }
+
+      .heading h1 {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="topbar-content">
+      <a href="index.html" class="logo">NEXO.</a>
+      <a href="index.html" class="back-link">← Back to home</a>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <section class="login-card">
+
+      <div class="heading">
+        <h1>Welcome back</h1>
+        <p>Sign in to continue your NEXO experience.</p>
+      </div>
+
+      <form id="loginForm">
+
+        <span class="account-label">Select account type</span>
+
+        <div class="account-types">
+
+          <button
+            type="button"
+            class="account-option active"
+            id="customerOption"
+            onclick="selectAccount('customer')"
+          >
+            Customer
+          </button>
+
+          <button
+            type="button"
+            class="account-option"
+            id="sellerOption"
+            onclick="selectAccount('seller')"
+          >
+            Seller
+          </button>
+
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div class="field">
+          <label for="email">Email or mobile number</label>
+
+          <input
+            type="text"
+            id="email"
+            name="email"
+            placeholder="Enter email or mobile number"
+            autocomplete="username"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+
+          <div class="password-wrapper">
+
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              minlength="8"
+              required
+            >
+
+            <button
+              type="button"
+              class="show-password"
+              onclick="togglePassword()"
+              id="toggleButton"
+            >
+              Show
+            </button>
+
+          </div>
+        </div>
+
+        <div class="form-options">
+
+          <label class="remember">
+            <input type="checkbox" id="remember">
+            Remember me
+          </label>
+
+          <a href="#" class="forgot" onclick="forgotPassword(event)">
+            Forgot password?
+          </a>
+
+        </div>
+
+        <button type="submit" class="login-button">
+          Sign In
+        </button>
+
+      </form>
+
+      <div class="divider">NEW TO NEXO?</div>
+
+      <p class="register-text">
+        Don't have an account?
+        <a href="register.html">Create an account</a>
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    © 2026 NEXO. All rights reserved.
+  </footer>
+
+  <script>
+    let selectedAccount = "customer";
+
+    function selectAccount(type) {
+      selectedAccount = type;
+
+      document
+        .getElementById("customerOption")
+        .classList.toggle("active", type === "customer");
+
+      document
+        .getElementById("sellerOption")
+        .classList.toggle("active", type === "seller");
+
+      hideMessage();
+    }
+
+    function togglePassword() {
+      const password = document.getElementById("password");
+      const button = document.getElementById("toggleButton");
+
+      if (password.type === "password") {
+        password.type = "text";
+        button.textContent = "Hide";
+      } else {
+        password.type = "password";
+        button.textContent = "Show";
+      }
+    }
+
+    function showMessage(text, type) {
+      const message = document.getElementById("message");
+
+      message.textContent = text;
+      message.className = "message " + type;
+    }
+
+    function hideMessage() {
+      const message = document.getElementById("message");
+
+      message.textContent = "";
+      message.className = "message";
+    }
+
+    document
+      .getElementById("loginForm")
+      .addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const email = document
+          .getElementById("email")
+          .value.trim();
+
+        const password = document
+          .getElementById("password")
+          .value;
+
+        if (!email || !password) {
+          showMessage("Please complete all required fields.", "error");
+          return;
+        }
+
+        if (password.length < 8) {
+          showMessage("Password must contain at least 8 characters.", "error");
+          return;
+        }
+
+        showMessage(
+          "The " + selectedAccount +
+          " login system is not connected yet. Backend authentication will be added next.",
+          "info"
+        );
+      });
+
+    function forgotPassword(event) {
+      event.preventDefault();
+
+      showMessage(
+        "Password recovery will be available after secure account authentication is connected.",
+        "info"
+      );
+    }
+  </script>
+
+</body>
+</html>
