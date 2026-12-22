@@ -1,0 +1,1060 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>NEXO | Seller Dashboard</title>
+
+  <meta name="description" content="Manage your products, orders and shop with the NEXO Seller Dashboard.">
+
+  <meta name="theme-color" content="#6546d7">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f6fa;
+      color: #222;
+      min-height: 100vh;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .topbar {
+      width: 100%;
+      height: 65px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      border-bottom: 1px solid #e8e8e8;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      color: #6546d7;
+      letter-spacing: 1px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .seller-label {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .profile-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #6546d7;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .layout {
+      display: flex;
+      min-height: calc(100vh - 65px);
+    }
+
+    .sidebar {
+      width: 230px;
+      background: #ffffff;
+      border-right: 1px solid #e8e8e8;
+      padding: 22px 14px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-title {
+      font-size: 11px;
+      color: #999;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin: 5px 10px 15px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 12px;
+      margin-bottom: 5px;
+      border-radius: 9px;
+      color: #555;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      background: #eeeaff;
+      color: #6546d7;
+      font-weight: bold;
+    }
+
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 28px;
+    }
+
+    .page-heading {
+      font-size: 25px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .page-subtitle {
+      color: #888;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #ededed;
+    }
+
+    .stat-card h3 {
+      font-size: 13px;
+      color: #888;
+      font-weight: normal;
+      margin-bottom: 12px;
+    }
+
+    .stat-card .stat-number {
+      font-size: 25px;
+      font-weight: bold;
+      color: #222;
+    }
+
+    .content-card {
+      background: #ffffff;
+      border: 1px solid #ededed;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .section-heading {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 500px;
+    }
+
+    th,
+    td {
+      padding: 13px 10px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+      font-size: 13px;
+    }
+
+    th {
+      color: #888;
+      font-weight: 600;
+      background: #fafafa;
+    }
+
+    .primary-btn {
+      border: none;
+      background: #6546d7;
+      color: #fff;
+      padding: 11px 17px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .primary-btn:hover {
+      background: #5034bd;
+    }
+
+    .secondary-btn {
+      border: 1px solid #ddd;
+      background: #fff;
+      color: #444;
+      padding: 10px 15px;
+      border-radius: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 17px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      outline: none;
+      background: #fff;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #6546d7;
+    }
+
+    @media (max-width: 900px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .sidebar {
+        width: 190px;
+      }
+
+      .main-content {
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+        padding: 10px;
+        border-right: none;
+        border-bottom: 1px solid #e8e8e8;
+      }
+
+      .sidebar-title {
+        display: none;
+      }
+
+      .nav-item {
+        flex-shrink: 0;
+        margin: 0 4px;
+        padding: 10px;
+        font-size: 12px;
+      }
+
+      .main-content {
+        padding: 16px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .stat-card {
+        padding: 15px;
+      }
+
+      .stat-card .stat-number {
+        font-size: 21px;
+      }
+
+      .seller-label {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+  
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="logo">NEXO</div>
+
+    <div class="topbar-right">
+      <span class="seller-label">Seller Dashboard</span>
+      <div class="profile-circle">S</div>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-title">SELLER MENU</div>
+
+      <a href="#" class="nav-item active" onclick="showSection('dashboard', this); return false;">Dashboard</a>
+
+      <a href="#" class="nav-item" onclick="showSection('products', this); return false;">My Products</a>
+
+      <a href="#" class="nav-item" onclick="showSection('addProduct', this); return false;">Add Product</a>
+
+      <a href="#" class="nav-item" onclick="showSection('orders', this); return false;">Orders</a>
+
+      <a href="#" class="nav-item" onclick="showSection('profile', this); return false;">Shop Profile</a>
+
+      <a href="#" class="nav-item" onclick="showSection('settings', this); return false;">Settings</a>
+
+      <a href="login.html" class="nav-item">Logout</a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="page-section">
+
+        <h1 class="page-heading">Dashboard</h1>
+        <p class="page-subtitle">Welcome to your NEXO seller account.</p>
+
+        <div class="stats-grid">
+
+          <div class="stat-card">
+            <h3>Total Products</h3>
+            <div class="stat-number" id="totalProducts">0</div>
+          </div>
+
+          <div class="stat-card">
+            <h3>Total Orders</h3>
+            <div class="stat-number">0</div>
+          </div>
+
+          <div class="stat-card">
+            <h3>Pending Orders</h3>
+            <div class="stat-number">0</div>
+          </div>
+
+          <div class="stat-card">
+            <h3>Total Earnings</h3>
+            <div class="stat-number">₹0</div>
+          </div>
+
+        </div>
+
+        <div class="content-card">
+          <h2 class="section-heading">Recent Products</h2>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                </tr>
+              </thead>
+
+              <tbody id="recentProducts">
+                <tr>
+                  <td colspan="3">No products added yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- MY PRODUCTS -->
+      <section id="products" class="page-section" style="display:none;">
+
+        <h1 class="page-heading">My Products</h1>
+        <p class="page-subtitle">Manage your shop products.</p>
+
+        <div class="content-card">
+
+          <button class="primary-btn" onclick="openAddProduct()">
+            + Add New Product
+          </button>
+
+          <div class="table-wrapper" style="margin-top:20px;">
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Product</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody id="productTable">
+                <tr>
+                  <td colspan="5">No products available.</td>
+                </tr>
+              </tbody>
+            </table>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ADD / EDIT PRODUCT -->
+      <section id="addProduct" class="page-section" style="display:none;">
+
+        <h1 class="page-heading" id="productFormHeading">Add Product</h1>
+        <p class="page-subtitle">Enter your product details below.</p>
+
+        <div class="content-card">
+
+          <form id="productForm">
+
+            <div class="form-group">
+              <label for="productName">Product Name</label>
+              <input
+                type="text"
+                id="productName"
+                placeholder="Enter product name"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="productCategory">Category</label>
+
+              <select id="productCategory" required>
+                <option value="">Select category</option>
+                <option value="Groceries">Groceries</option>
+                <option value="Dry Fish">Dry Fish</option>
+                <option value="Chicken">Chicken</option>
+                <option value="Eggs">Eggs</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="productPrice">Price (₹)</label>
+              <input
+                type="number"
+                id="productPrice"
+                min="1"
+                step="0.01"
+                placeholder="Enter price"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="productStock">Available Stock</label>
+              <input
+                type="number"
+                id="productStock"
+                min="0"
+                placeholder="Enter stock quantity"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="productDescription">Product Description</label>
+              <textarea
+                id="productDescription"
+                rows="4"
+                placeholder="Describe your product"
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="productImage">Product Image</label>
+
+              <input
+                type="file"
+                id="productImage"
+                accept="image/*"
+              >
+
+              <img
+                id="imagePreview"
+                src=""
+                alt="Product preview"
+                style="display:none; width:150px; height:150px; object-fit:cover; margin-top:12px; border-radius:10px;"
+              >
+
+              <p id="imagePlaceholder" style="font-size:12px; color:#888; margin-top:8px;">
+                Choose an image from your phone. Maximum size: 5 MB.
+              </p>
+            </div>
+
+            <button type="submit" class="primary-btn" id="saveProductBtn">
+              Save Product
+            </button>
+
+            <button
+              type="button"
+              class="secondary-btn"
+              onclick="cancelProductForm()"
+            >
+              Cancel
+            </button>
+
+            <p id="formMessage" style="margin-top:15px; font-size:13px;"></p>
+
+          </form>
+
+        </div>
+
+      </section>
+
+      <!-- ORDERS -->
+      <section id="orders" class="page-section" style="display:none;">
+
+        <h1 class="page-heading">Orders</h1>
+        <p class="page-subtitle">View your customer orders.</p>
+
+        <div class="content-card">
+
+          <div class="table-wrapper">
+            <table>
+
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Product</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td colspan="5">No orders received yet.</td>
+                </tr>
+              </tbody>
+
+            </table>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- SHOP PROFILE -->
+      <section id="profile" class="page-section" style="display:none;">
+
+        <h1 class="page-heading">Shop Profile</h1>
+        <p class="page-subtitle">Manage your shop information.</p>
+
+        <div class="content-card">
+
+          <form id="profileForm">
+
+            <div class="form-group">
+              <label for="shopName">Shop Name</label>
+              <input
+                type="text"
+                id="shopName"
+                placeholder="Enter shop name"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="sellerName">Seller Name</label>
+              <input
+                type="text"
+                id="sellerName"
+                placeholder="Enter seller name"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="shopAddress">Shop Address</label>
+              <textarea
+                id="shopAddress"
+                rows="3"
+                placeholder="Enter shop address"
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="shopPhone">Contact Number</label>
+              <input
+                type="tel"
+                id="shopPhone"
+                placeholder="Enter contact number"
+              >
+            </div>
+
+            <button type="submit" class="primary-btn">
+              Save Profile
+            </button>
+
+            <p id="profileMessage" style="margin-top:12px; font-size:13px;"></p>
+
+          </form>
+
+        </div>
+
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="settings" class="page-section" style="display:none;">
+
+        <h1 class="page-heading">Settings</h1>
+        <p class="page-subtitle">Manage your seller account.</p>
+
+        <div class="content-card">
+
+          <h2 class="section-heading">Account Information</h2>
+
+          <p style="font-size:14px; color:#777; line-height:1.7;">
+            Your seller account settings and verification status will be
+            available here when the NEXO backend is connected.
+          </p>
+
+          <div style="margin-top:20px;">
+            <strong>Account Status:</strong>
+            <span style="color:#d58b00;"> Demo Account</span>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+
+    let products = [];
+    let selectedImage = null;
+    let editingId = null;
+
+    const $ = function(id) {
+      return document.getElementById(id);
+    };
+
+    // NAVIGATION
+    function showSection(sectionId, clickedLink) {
+
+      document.querySelectorAll(".page-section").forEach(function(section) {
+        section.style.display = "none";
+      });
+
+      $(sectionId).style.display = "block";
+
+      document.querySelectorAll(".nav-item").forEach(function(link) {
+        link.classList.remove("active");
+      });
+
+      if (clickedLink) {
+        clickedLink.classList.add("active");
+      }
+
+      if (sectionId === "products" || sectionId === "dashboard") {
+        renderProducts();
+      }
+    }
+
+    // OPEN ADD PRODUCT FORM
+    function openAddProduct() {
+
+      editingId = null;
+      selectedImage = null;
+
+      $("productForm").reset();
+
+      $("imagePreview").style.display = "none";
+      $("imagePlaceholder").style.display = "block";
+
+      $("productFormHeading").textContent = "Add Product";
+      $("saveProductBtn").textContent = "Save Product";
+
+      $("formMessage").textContent = "";
+
+      showSection("addProduct", null);
+    }
+
+    // CANCEL PRODUCT FORM
+    function cancelProductForm() {
+      showSection("products", null);
+    }
+
+    // IMAGE SELECTION
+    $("productImage").addEventListener("change", function(event) {
+
+      const file = event.target.files[0];
+
+      if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        alert("Please select a valid image file.");
+        event.target.value = "";
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        alert("Image size must be less than 5 MB.");
+        event.target.value = "";
+        return;
+      }
+
+      selectedImage = file;
+
+      const reader = new FileReader();
+
+      reader.onload = function(e) {
+        $("imagePreview").src = e.target.result;
+        $("imagePreview").style.display = "block";
+        $("imagePlaceholder").style.display = "none";
+      };
+
+      reader.onerror = function() {
+        alert("Unable to read this image. Please try again.");
+      };
+
+      reader.readAsDataURL(file);
+
+    });
+
+    // SAVE PRODUCT
+    $("productForm").addEventListener("submit", function(event) {
+
+      event.preventDefault();
+
+      const name = $("productName").value.trim();
+      const category = $("productCategory").value;
+      const price = Number($("productPrice").value);
+      const stock = Number($("productStock").value);
+      const description = $("productDescription").value.trim();
+
+      if (!name || !category || price <= 0 || stock < 0) {
+        $("formMessage").textContent = "Please enter valid product details.";
+        $("formMessage").style.color = "red";
+        return;
+      }
+
+      const saveButton = $("saveProductBtn");
+      saveButton.disabled = true;
+      saveButton.textContent = "Saving...";
+
+      const finishSaving = function(imageData) {
+
+        if (editingId !== null) {
+
+          const product = products.find(function(item) {
+            return item.id === editingId;
+          });
+
+          if (product) {
+            product.name = name;
+            product.category = category;
+            product.price = price;
+            product.stock = stock;
+            product.description = description;
+
+            if (imageData) {
+              product.image = imageData;
+            }
+          }
+
+        } else {
+
+          products.push({
+            id: Date.now(),
+            name: name,
+            category: category,
+            price: price,
+            stock: stock,
+            description: description,
+            image: imageData || ""
+          });
+
+        }
+
+        saveButton.disabled = false;
+
+        renderProducts();
+
+        $("productForm").reset();
+
+        selectedImage = null;
+        editingId = null;
+
+        $("imagePreview").style.display = "none";
+        $("imagePlaceholder").style.display = "block";
+
+        $("productFormHeading").textContent = "Add Product";
+        saveButton.textContent = "Save Product";
+
+        $("formMessage").textContent = "Product saved in this demo session.";
+        $("formMessage").style.color = "green";
+
+        setTimeout(function() {
+          showSection("products", null);
+        }, 700);
+
+      };
+
+      if (selectedImage) {
+
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+          finishSaving(e.target.result);
+        };
+
+        reader.onerror = function() {
+          saveButton.disabled = false;
+          saveButton.textContent = "Save Product";
+          alert("Unable to process the image.");
+        };
+
+        reader.readAsDataURL(selectedImage);
+
+      } else {
+
+        let existingImage = "";
+
+        if (editingId !== null) {
+          const existingProduct = products.find(function(item) {
+            return item.id === editingId;
+          });
+
+          if (existingProduct) {
+            existingImage = existingProduct.image;
+          }
+        }
+
+        finishSaving(existingImage);
+
+      }
+
+    });
+
+    // DISPLAY PRODUCTS
+    function renderProducts() {
+
+      const table = $("productTable");
+      const recent = $("recentProducts");
+
+      $("totalProducts").textContent = products.length;
+
+      table.innerHTML = "";
+      recent.innerHTML = "";
+
+      if (products.length === 0) {
+
+        table.innerHTML = '<tr><td colspan="5">No products available.</td></tr>';
+
+        recent.innerHTML = '<tr><td colspan="3">No products added yet.</td></tr>';
+
+        return;
+      }
+
+      products.forEach(function(product) {
+
+        const row = document.createElement("tr");
+
+        const imageCell = document.createElement("td");
+
+        if (product.image) {
+
+          const image = document.createElement("img");
+
+          image.src = product.image;
+          image.alt = product.name;
+          image.style.width = "45px";
+          image.style.height = "45px";
+          image.style.objectFit = "cover";
+          image.style.borderRadius = "6px";
+
+          imageCell.appendChild(image);
+
+        } else {
+
+          imageCell.textContent = "No image";
+
+        }
+
+        const nameCell = document.createElement("td");
+        nameCell.textContent = product.name;
+
+        const priceCell = document.createElement("td");
+        priceCell.textContent = "₹" + product.price.toFixed(2);
+
+        const stockCell = document.createElement("td");
+        stockCell.textContent = product.stock;
+
+        const actionCell = document.createElement("td");
+
+        const editButton = document.createElement("button");
+
+        editButton.textContent = "Edit";
+        editButton.className = "secondary-btn";
+        editButton.style.marginRight = "5px";
+
+        editButton.addEventListener("click", function() {
+          editProduct(product.id);
+        });
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "secondary-btn";
+        deleteButton.style.color = "#d33";
+
+        deleteButton.addEventListener("click", function() {
+          deleteProduct(product.id);
+        });
+
+        actionCell.appendChild(editButton);
+        actionCell.appendChild(deleteButton);
+
+        row.appendChild(imageCell);
+        row.appendChild(nameCell);
+        row.appendChild(priceCell);
+        row.appendChild(stockCell);
+        row.appendChild(actionCell);
+
+        table.appendChild(row);
+
+        const recentRow = document.createElement("tr");
+
+        const recentName = document.createElement("td");
+        recentName.textContent = product.name;
+
+        const recentPrice = document.createElement("td");
+        recentPrice.textContent = "₹" + product.price.toFixed(2);
+
+        const recentStock = document.createElement("td");
+        recentStock.textContent = product.stock;
+
+        recentRow.appendChild(recentName);
+        recentRow.appendChild(recentPrice);
+        recentRow.appendChild(recentStock);
+
+        recent.appendChild(recentRow);
+
+      });
+
+    }
+
+    // EDIT PRODUCT
+    function editProduct(id) {
+
+      const product = products.find(function(item) {
+        return item.id === id;
+      });
+
+      if (!product) return;
+
+      editingId = id;
+      selectedImage = null;
+
+      $("productName").value = product.name;
+      $("productCategory").value = product.category;
+      $("productPrice").value = product.price;
+      $("productStock").value = product.stock;
+      $("productDescription").value = product.description;
+
+      $("productFormHeading").textContent = "Edit Product";
+      $("saveProductBtn").textContent = "Update Product";
+
+      if (product.image) {
+        $("imagePreview").src = product.image;
+        $("imagePreview").style.display = "block";
+        $("imagePlaceholder").style.display = "none";
+      } else {
+        $("imagePreview").style.display = "none";
+        $("imagePlaceholder").style.display = "block";
+      }
+
+      $("formMessage").textContent = "";
+
+      showSection("addProduct", null);
+    }
+
+    // DELETE PRODUCT
+    function deleteProduct(id) {
+
+      const confirmed = confirm("Are you sure you want to delete this product?");
+
+      if (!confirmed) return;
+
+      products = products.filter(function(item) {
+        return item.id !== id;
+      });
+
+      renderProducts();
+
+    }
+
+    // SAVE SHOP PROFILE
+    $("profileForm").addEventListener("submit", function(event) {
+
+      event.preventDefault();
+
+      $("profileMessage").textContent =
+        "Profile information saved for this demo session.";
+
+      $("profileMessage").style.color = "green";
+
+    });
+
+    // INITIAL DISPLAY
+    renderProducts();
+
+  </script>
+
+</body>
+</html>
+
