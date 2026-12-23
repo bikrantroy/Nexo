@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | NEXO</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f5fa;
+    color: #222;
+}
+
+header {
+    background: #6546d7;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 15px;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.9fr;
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: #6546d7;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.payment-option {
+    margin-top: 15px;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.payment-option label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.payment-option input {
+    width: auto;
+}
+
+.payment-option.disabled {
+    opacity: 0.5;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 14px;
+}
+
+.grand-total {
+    font-size: 20px;
+    font-weight: bold;
+    color: #6546d7;
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+}
+
+.place-order {
+    width: 100%;
+    padding: 15px;
+    margin-top: 22px;
+    background: #6546d7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.place-order:hover {
+    background: #5032bd;
+}
+
+.empty-message {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.empty-message a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #6546d7;
+}
+
+.success {
+    display: none;
+    background: white;
+    padding: 35px 20px;
+    border-radius: 12px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.success h2 {
+    color: #27834b;
+}
+
+.success p {
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+.success a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 22px;
+    background: #6546d7;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+}
+
+@media(max-width: 700px) {
+    .checkout-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        margin: 20px auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NEXO</div>
+    <a href="index.html">Continue Shopping</a>
+</header>
+
+<div class="container">
+
+    <h2>Checkout</h2>
+
+    <div id="checkoutContent" class="checkout-grid">
+
+        <div class="card">
+            <h3>Delivery Information</h3>
+
+            <form id="checkoutForm">
+
+                <label for="customerName">Full Name</label>
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <label for="mobile">Mobile Number</label>
+                <input
+                    type="tel"
+                    id="mobile"
+                    placeholder="Enter 10-digit mobile number"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    required
+                >
+
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="address">Full Delivery Address</label>
+                <textarea
+                    id="address"
+                    placeholder="House number, street, area, landmark..."
+                    required
+                ></textarea>
+
+                <label for="city">City</label>
+                <input
+                    type="text"
+                    id="city"
+                    placeholder="Enter your city"
+                    required
+                >
+
+                <label for="pincode">PIN Code</label>
+                <input
+                    type="text"
+                    id="pincode"
+                    placeholder="Enter PIN code"
+                    pattern="[0-9]{6}"
+                    maxlength="6"
+                    required
+                >
+
+                <h3 style="margin-top:25px;">Payment Method</h3>
+
+                <div class="payment-option">
+                    <label>
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="Cash on Delivery"
+                            checked
+                        >
+                        Cash on Delivery
+                    </label>
+                </div>
+
+                <div class="payment-option disabled">
+                    <label>
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="Online Payment"
+                            disabled
+                        >
+                        Online Payment (Coming Soon)
+                    </label>
+                </div>
+
+                <button type="submit" class="place-order">
+                    Place Order
+                </button>
+
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Your Order Summary</h3>
+
+            <div id="orderItems"></div>
+
+            <div class="total-row">
+                <span>Subtotal</span>
+                <span id="subtotal">₹0</span>
+            </div>
+
+            <div class="total-row">
+                <span>Delivery Charge</span>
+                <span id="delivery">₹40</span>
+            </div>
+
+            <div class="total-row grand-total">
+                <span>Total</span>
+                <span id="total">₹0</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="emptyCart" class="empty-message" style="display:none;">
+        <h3>Your cart is empty.</h3>
+        <p>Add some products before proceeding to checkout.</p>
+        <a href="index.html">Go to Shopping</a>
+    </div>
+
+    <div id="successMessage" class="success">
+        <h2>Order Confirmed!</h2>
+        <p>Your demo order has been created successfully.</p>
+        <p id="orderNumber"></p>
+        <p>This is a demonstration only. Your order has not been sent to a seller or NEXO administrator.</p>
+        <a href="index.html">Continue Shopping</a>
+    </div>
+
+</div>
+
+<script>
+
+const DELIVERY_CHARGE = 40;
+
+let cart = [];
+
+const orderItems = document.getElementById("orderItems");
+
+function loadCart() {
+    try {
+        cart = JSON.parse(localStorage.getItem("nexoCart")) || [];
+
+        if (!Array.isArray(cart)) {
+            cart = [];
+        }
+    } catch (error) {
+        cart = [];
+    }
+
+    displayCart();
+}
+
+function getPrice(item) {
+    return Number(item.price) || 0;
+}
+
+function getQuantity(item) {
+    return Math.max(1, Number(item.quantity || item.qty) || 1);
+}
+
+function displayCart() {
+
+    orderItems.innerHTML = "";
+
+    if (cart.length === 0) {
+        document.getElementById("checkoutContent").style.display = "none";
+        document.getElementById("emptyCart").style.display = "block";
+        return;
+    }
+
+    document.getElementById("checkoutContent").style.display = "grid";
+    document.getElementById("emptyCart").style.display = "none";
+
+    let subtotal = 0;
+
+    cart.forEach(item => {
+
+        const name = item.name || item.title || "Product";
+        const price = getPrice(item);
+        const quantity = getQuantity(item);
+        const itemTotal = price * quantity;
+
+        subtotal += itemTotal;
+
+        const row = document.createElement("div");
+        row.className = "order-item";
+
+        const productName = document.createElement("span");
+        productName.textContent = name + " × " + quantity;
+
+        const productPrice = document.createElement("strong");
+        productPrice.textContent = "₹" + itemTotal.toFixed(2);
+
+        row.appendChild(productName);
+        row.appendChild(productPrice);
+
+        orderItems.appendChild(row);
+    });
+
+    const total = subtotal + DELIVERY_CHARGE;
+
+    document.getElementById("subtotal").textContent =
+        "₹" + subtotal.toFixed(2);
+
+    document.getElementById("delivery").textContent =
+        "₹" + DELIVERY_CHARGE.toFixed(2);
+
+    document.getElementById("total").textContent =
+        "₹" + total.toFixed(2);
+}
+
+document.getElementById("checkoutForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (cart.length === 0) {
+        alert("Your cart is empty.");
+        return;
+    }
+
+    const name = document.getElementById("customerName").value.trim();
+    const mobile = document.getElementById("mobile").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const address = document.getElementById("address").value.trim();
+    const city = document.getElementById("city").value.trim();
+    const pincode = document.getElementById("pincode").value.trim();
+
+    if (!name || !mobile || !email || !address || !city || !pincode) {
+        alert("Please complete all delivery details.");
+        return;
+    }
+
+    if (!/^[0-9]{10}$/.test(mobile)) {
+        alert("Please enter a valid 10-digit mobile number.");
+        return;
+    }
+
+    if (!/^[0-9]{6}$/.test(pincode)) {
+        alert("Please enter a valid 6-digit PIN code.");
+        return;
+    }
+
+    const orderId = "NEXO" + Date.now().toString().slice(-8);
+
+    document.getElementById("checkoutContent").style.display = "none";
+    document.getElementById("successMessage").style.display = "block";
+
+    document.getElementById("orderNumber").textContent =
+        "Demo Order ID: " + orderId;
+
+    localStorage.removeItem("nexoCart");
+
+});
+
+loadCart();
+
+</script>
+
+</body>
+</html>
