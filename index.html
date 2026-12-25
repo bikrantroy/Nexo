@@ -554,46 +554,38 @@ if ("serviceWorker" in navigator) {
     .catch(error => console.log(error));
 }
   </script>
-  <button id="installNexo" hidden>
-  Install NEXO App
-</button>
-
-<style>
-#installNexo {
+  
+  <button id="installNexo" style="
   position: fixed;
   bottom: 20px;
   right: 20px;
-  padding: 12px 18px;
   background: black;
   color: white;
+  padding: 14px 20px;
   border: 1px solid white;
   border-radius: 10px;
-  font-size: 14px;
-  cursor: pointer;
-  z-index: 9999;
-}
-</style>
+  z-index: 9999;">
+  Install NEXO
+</button>
 
 <script>
-let deferredPrompt;
+let installPrompt;
 
-window.addEventListener("beforeinstallprompt", event => {
-  event.preventDefault();
-  deferredPrompt = event;
-  document.getElementById("installNexo").hidden = false;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  installPrompt = e;
 });
 
-document.getElementById("installNexo").addEventListener("click", async () => {
-  if (!deferredPrompt) return;
-
-  await deferredPrompt.prompt();
-  deferredPrompt = null;
-  document.getElementById("installNexo").hidden = true;
-});
-
-window.addEventListener("appinstalled", () => {
-  document.getElementById("installNexo").hidden = true;
-});
+document.getElementById("installNexo").onclick = async () => {
+  if (installPrompt) {
+    await installPrompt.prompt();
+  } else {
+    alert(
+      "Open Chrome menu and select " +
+      "Add to home screen to install NEXO."
+    );
+  }
+};
 </script>
 
 </body>
