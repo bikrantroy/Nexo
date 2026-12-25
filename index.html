@@ -554,6 +554,47 @@ if ("serviceWorker" in navigator) {
     .catch(error => console.log(error));
 }
   </script>
+  <button id="installNexo" hidden>
+  Install NEXO App
+</button>
+
+<style>
+#installNexo {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 18px;
+  background: black;
+  color: white;
+  border: 1px solid white;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  z-index: 9999;
+}
+</style>
+
+<script>
+let deferredPrompt;
+
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredPrompt = event;
+  document.getElementById("installNexo").hidden = false;
+});
+
+document.getElementById("installNexo").addEventListener("click", async () => {
+  if (!deferredPrompt) return;
+
+  await deferredPrompt.prompt();
+  deferredPrompt = null;
+  document.getElementById("installNexo").hidden = true;
+});
+
+window.addEventListener("appinstalled", () => {
+  document.getElementById("installNexo").hidden = true;
+});
+</script>
 
 </body>
 </html>
